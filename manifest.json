@@ -1,0 +1,10 @@
+{
+  "name": "FusionFix",
+  "version_number": "0.3.1",
+  "website_url": "https://github.com/forderdev/FusionFix",
+  "description": "Starts Fusion with the correct profile paths, forces a datatable rebuild when your mod list changes, and turns off mods that fight Fusion over a datatable - telling you which, on the menu.",
+  "dependencies": [
+    "NynrahGhost-Fusion-0.8108.3",
+    "Thunderstore-unreal_shimloader-1.1.7"
+  ]
+}

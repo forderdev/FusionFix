@@ -1,0 +1,36 @@
+# FusionFix configuration.
+# Copy to <profile>/shimloader/cfg/FusionFix.cfg . Every key is optional; the
+# values shown here are the defaults.
+
+# Turn FusionFix off without uninstalling it.
+enabled = 1
+
+# When to start Fusion yourself.
+#   auto   - only when Fusion's own launcher did not already do it (default)
+#   always - every launch
+#   never  - never; only detect, invalidate and report
+launch = auto
+
+# What to do with a pak that claims a base datatable Fusion also writes.
+#   disable - rename it aside and list it on the main menu (default)
+#   notify  - report it in the log and change nothing
+#   ignore  - do not look
+conflict_action = disable
+
+# Language of the on-screen notice: en or tr.
+language = en
+
+# Also delete FusionPatch_P.pak, not just LastWrite.bin, when the mod set
+# changes. Off by default: the running game usually holds that file open, and
+# removing LastWrite.bin already forces Fusion to rebuild.
+force_full_rebuild = 0
+
+# Seconds to wait before starting Fusion again after a Fusion-initiated restart.
+launch_debounce_seconds = 15
+
+# Absolute path to the folder that contains Fusion.exe. Leave empty to let
+# FusionFix find it.
+fusion_dir =
+
+# Log the launch command, and log clean Fusion runs as well as failed ones.
+verbose = 0
