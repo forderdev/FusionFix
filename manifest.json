@@ -1,10 +1,9 @@
 {
   "name": "FusionFix",
-  "version_number": "0.3.1",
+  "version_number": "1.0.0",
   "website_url": "https://github.com/forderdev/FusionFix",
-  "description": "Starts Fusion with the correct profile paths, forces a datatable rebuild when your mod list changes, and turns off mods that fight Fusion over a datatable - telling you which, on the menu.",
+  "description": "0.9.x | Lets several mods add props, shop items and recipes at the same time. Works without Fusion, runs mods made for Fusion or ReFusion, and switches off old mods that would crash the game.",
   "dependencies": [
-    "NynrahGhost-Fusion-0.8108.3",
     "Thunderstore-unreal_shimloader-1.1.7"
   ]
 }
