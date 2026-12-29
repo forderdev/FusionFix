@@ -1,35 +1,38 @@
--- FusionFix 1.0.0
+-- FusionFix 1.0.1
 --
 -- Lets several mods add props, shop entries, recipes and so on to Voices of the
 -- Void at once. Reads mods made for NynrahGhost's Fusion as they are and does
 -- not need Fusion itself. Written from scratch; contains no code from Fusion.
-local VERSION = "1.0.0"
+local VERSION = "1.0.1"
 
 local folder = debug.getinfo(1, "S").source:gsub("^@", ""):gsub("/", "\\"):match("^(.*)\\[Ss]cripts\\[^\\]+$")
--- Next to ReFusion this runs from the pak folder, and pak/config.lua sets the global.
-local modsFolder = FusionFixMods or folder:match("^(.*)\\[^\\]+$")
+local modsFolder = folder:match("^(.*)\\[^\\]+$")
 
 local log = require("ff.log")
 log.open(folder)
 log.info("version %s", VERSION)
 
-local takeover = require("ff.takeover")
-takeover.disableOriginal(modsFolder)
-local replacedReFusion = takeover.replaceReFusion(modsFolder)
+local cleanup = require("ff.cleanup")
+local reFusionIsBack = cleanup.undoRenames(folder, modsFolder, VERSION)
+local hasReFusion = cleanup.hasReFusion(modsFolder)
+if hasReFusion then log.info("ReFusion is installed, its files are left alone and no pak is renamed") end
 
 local scan = require("ff.scan")
 local found = scan.run()
 log.info("%d pak(s) read: %d mod table(s), %d data file(s), %d key binding file(s)",
     found.paks, #found.deltas, #found.packs, #found.inputs)
-takeover.restoreParked(found.parked)
 
 local doubles = require("ff.doubles")
 doubles.run(found, modsFolder)
-takeover.restoreFreed(doubles.freed)
-if found.stalePatch then takeover.retireStalePatch(found.stalePatch) end
+cleanup.restoreFreed(doubles.freed)
+if not hasReFusion then -- otherwise these are ReFusion's
+    cleanup.restoreParked(found.parked)
+    if found.stalePatch then cleanup.retireStalePatch(found.stalePatch) end
+end
 
 local cooked = require("ff.cooked")
 local merge = require("ff.merge")
+merge.afterReFusion = hasReFusion
 local report = require("ff.report")
 local packs = require("ff.packs")
 local check = require("ff.check")
@@ -63,8 +66,8 @@ local function disabled()
     local entries = {}
     local function add(source, why) entries[#entries + 1] = { name = source, why = why } end
     for source, reason in pairs(off.mods) do add(source, reason.short) end
-    for source in pairs(off.waiting) do
-        if not off.mods[source] then add(source, "clashes with one of the others, works again after a restart") end
+    for source, why in pairs(off.waiting) do
+        if not off.mods[source] then add(source, why) end
     end
     for source, rows in pairs(merge.leftOut) do
         local names = {}
@@ -79,10 +82,10 @@ end
 --- What the player gets to see on the main menu, one window after the other.
 local function windows()
     local out = {}
-    if replacedReFusion then
+    if reFusionIsBack then
         out[#out + 1] = {
-            title = "ReFusion is switched off", subtitle = "(FusionFix does the same job, and only one of them can run)",
-            entries = { { name = "Moddy-ReFusion", why = "There is nothing you have to do. If you want ReFusion back, uninstall FusionFix and install ReFusion again." } },
+            title = "ReFusion is back", subtitle = "(FusionFix 1.0.0 had switched it off)",
+            entries = { { name = "Moddy-ReFusion", why = "ReFusion switches FusionFix off, so from the next start on only ReFusion runs. If you want to use FusionFix, disable or uninstall ReFusion in your mod manager." } },
         }
     end
     out[#out + 1] = { title = "These mods are deprecated", subtitle = "(disabled because they crash the game)", entries = disabled() }
@@ -96,7 +99,7 @@ local function apply()
     if not started then
         started = true
         inspect.run(found, folder, VERSION)
-        off.run(found)
+        off.run(found, not hasReFusion)
         report.write(folder, report.lines(VERSION, found)) -- in case the game does not get any further
         for _, job in ipairs(found.deltas) do
             if wantsMerging(job) then merge.queueDelta(job) end

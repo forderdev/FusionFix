@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.0.1
+
+- FusionFix doesn't switch ReFusion off anymore and leaves its files alone.
+- FusionFix can run together with ReFusion. ReFusion 1.0.1 hides FusionFix from the game, so for now only ReFusion runs if you have both.
+- FusionFix 1.0.0 switched ReFusion off by renaming two of its files. They get their names back on the first start, and a window on the main menu tells you about it.
+- The original Fusion is hidden with a `.shim-removed` file now, which is how ReFusion does it too. FusionFix doesn't rename any of Fusion's files anymore, and Fusion is back when you uninstall FusionFix.
+
 ## 1.0.0
 
 I rewrote the whole mod. FusionFix does the merging itself now and doesn't need Fusion.

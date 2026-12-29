@@ -17,6 +17,7 @@ local M = {
     order = {},
     problems = {},
     leftOut = {}, -- mod -> { row that would crash the game -> true }
+    afterReFusion = false, -- its rows are in the tables already
 }
 
 function M.problem(source, fmt, ...)
@@ -149,7 +150,9 @@ function run.delta(entry, base, op)
     for _, name in ipairs(names) do
         local tags = stored[name] or {}
         local missing = not safe and inspect.brokenBlueprint(tags, facts.broken)
-        if missing then
+        if missing and M.afterReFusion and base:FindRow(name) ~= nil then
+            problems.add("ReFusion added it, but its blueprint " .. inspect.reason(missing), name)
+        elseif missing then
             problems.add("left out, its blueprint " .. inspect.reason(missing), name)
             M.leftOut[op.source] = M.leftOut[op.source] or {}
             M.leftOut[op.source][name] = true
@@ -157,7 +160,7 @@ function run.delta(entry, base, op)
             local owner = entry.owners[name]
             if owner and owner ~= op.source then
                 problems.add(("already added to %s by %s, the later one is used"):format(entry.name, owner), name)
-            elseif not owner and base:FindRow(name) ~= nil then
+            elseif not owner and not M.afterReFusion and base:FindRow(name) ~= nil then
                 notes.add("replaces the game's own row", name)
             end
             if sameStruct then

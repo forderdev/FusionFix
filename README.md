@@ -20,19 +20,25 @@ Some older mods use parts of the game that have been removed since, and loading 
 
 If FusionFix switches off a mod that you want to keep, open `FusionFix.ini` in the `cfg` folder of your profile and write the mod's name after `keep_on`. The game may crash because of that mod, of course.
 
-A switched off mod stays installed and its files are left alone, so it comes back as soon as an update fixes it. When you have a mod twice, one of the two paks gets renamed to `.pak.off-by-FusionFix` after you close the game. It gets its old name back if you uninstall the other one.
+A switched off mod stays installed and its files are left alone, so it comes back as soon as an update fixes it. When you have a mod twice, one of the two paks gets renamed to `.pak.off-by-FusionFix` after you close the game. It gets its old name back if you uninstall the other one. If you uninstall FusionFix while a pak is renamed, delete the `.off-by-FusionFix` at the end of its name or install that mod again. FusionFix doesn't rename any paks while ReFusion is installed, so in that case you have to uninstall one of the two mods yourself.
 
 Damaged mod files get a window of their own. Installing those mods again usually fixes them.
 
 ## If Fusion or ReFusion is installed too
 
-A lot of mods have one of these two as a dependency, so your mod manager will probably install them along with the mod. You can leave them there. Only one of the three can do the merging, and FusionFix switches the other two off.
+A lot of mods have one of these two as a dependency, so your mod manager will probably install them along with the mod.
 
-[ReFusion](https://thunderstore.io/c/voices-of-the-void/p/Moddy/ReFusion/) by Moddy still runs on the first start and may show a message about incompatible mods. On my PC the game froze after that message. If this happens to you, close the game and start it again. The main menu tells you when ReFusion has been switched off, and from the next start on only FusionFix runs. If you want ReFusion back, uninstall both mods and then install ReFusion again.
+You can leave the original Fusion installed. The game can't see it as long as FusionFix is there. Its files stay as they are, and it works again when you disable or uninstall FusionFix.
+
+[ReFusion](https://thunderstore.io/c/voices-of-the-void/p/Moddy/ReFusion/) by Moddy hides FusionFix from the game in the same way, because FusionFix 0.3.1 got in its way. If you have ReFusion 1.0.1, FusionFix doesn't start. To use FusionFix, disable or uninstall ReFusion in your mod manager.
+
+FusionFix can also run together with a version of ReFusion that doesn't hide it. ReFusion merges before the game starts, and FusionFix adds the mods that ReFusion skipped. ReFusion may still show its message about skipped mods then. FusionFix leaves ReFusion's files alone.
+
+FusionFix 1.0.0 switched ReFusion off by renaming two of its files. If that happened to you, 1.0.1 gives them their names back on the first start, and ReFusion runs again from the next start on.
 
 The two mods treat old mods differently. ReFusion 1.0.1 skips the lists of mods that were made for an older version of the game, and FusionFix repairs them. In a test with nine mods, six of them outdated, ReFusion got 143 of their 353 rows into the game and FusionFix got 348. The other five rows belong to two items that would crash the game.
 
-Fusion and ReFusion both leave a file called `FusionPatch_P.pak` behind, which has an old copy of the game's lists in it. FusionFix renames it, but that only works while the game is closed. If you see a minimised command window in the taskbar, it is waiting for you to quit the game and will close by itself.
+Fusion and ReFusion both leave a file called `FusionPatch_P.pak` behind, which has an old copy of the game's lists in it. FusionFix renames it if ReFusion isn't installed, but that only works while the game is closed. If you see a minimised command window in the taskbar, it is waiting for you to quit the game and will close by itself.
 
 ## If something is still broken
 

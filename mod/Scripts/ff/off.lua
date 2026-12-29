@@ -7,19 +7,20 @@
 -- The exception is a pak with a second version of another mod (see doubles.lua).
 -- The game has mixed the two before any script runs, so that pak is put aside
 -- while the game is closed, and until then the mod and all that build on it are
--- held back.
+-- held back. Next to ReFusion no pak is renamed, because ReFusion reads them too,
+-- and the player has to uninstall one of the two.
+local cleanup = require("ff.cleanup")
 local doubles = require("ff.doubles")
 local inspect = require("ff.inspect")
 local log = require("ff.log")
 local scan = require("ff.scan")
-local takeover = require("ff.takeover")
 
 local keepOn = {} -- lowercase names of mods the player wants no matter what
 
 local M = {
     mods = {}, -- source -> { short = "for the player", long = "for the report" }
     count = 0,
-    waiting = {}, -- sources that work again once a pak has been put aside
+    waiting = {}, -- source -> what has to happen before it works again
 }
 
 local SETTINGS = [[
@@ -92,11 +93,12 @@ local function holdBack(paths)
     end)
 end
 
-function M.run(found)
+--- mayRename: whether paks can be put aside.
+function M.run(found, mayRename)
     readKeepOn()
     for _, double in ipairs(doubles.aside) do
         if isKeptOn(double.file.source) or double.carried and #victims(double) == 0 then
-            takeover.restoreFreed({ double.file.relative })
+            cleanup.restoreFreed({ double.file.relative })
         else
             second(double)
         end
@@ -110,8 +112,10 @@ function M.run(found)
             second(double)
             paks[#paks + 1] = file.relative
             mixed[by.source] = true
-            M.waiting[by.source] = true
-            for _, source in ipairs(users) do M.waiting[source] = true end
+            local why = mayRename and "clashes with one of the others, works again after a restart"
+                or ("clashes with %s, uninstall that one or %s"):format(file.source, by.source)
+            M.waiting[by.source] = why
+            for _, source in ipairs(users) do M.waiting[source] = why end
         end
     end
     for _, file in ipairs(found.files) do
@@ -128,8 +132,8 @@ function M.run(found)
             because(job.source, facts.nothingLeft)
         end
     end
-    if #paks > 0 then
-        takeover.setAsideWhenClosed(paks)
+    if #paks > 0 and mayRename then
+        cleanup.setAsideWhenClosed(paks)
         for source in pairs(M.waiting) do
             if not M.mods[source] then log.info("%s waits until the next start, when only one version is left", source) end
         end

@@ -84,6 +84,7 @@ local function textOf(file)
     if file.text then return file.text end
     local data = cooked.file(file.path)
     if data and #data == file.size then return scan.toUtf8(data) end
+    if merge.afterReFusion then return "" end -- that is ReFusion's, with the bindings of all mods in it
     merge.problem(file.name, "its key bindings are hidden by another DefaultInput.ini, it should ship them as cfg/%s-DefaultInput.ini", file.name)
     return ""
 end

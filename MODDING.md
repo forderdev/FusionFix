@@ -4,7 +4,7 @@ You can add rows to the game's lists with a text file or with a cooked table lik
 
 A text file is enough if your prop uses a mesh or blueprint that already exists in the game or in your pak.
 
-Add `forder-FusionFix-1.0.0` to the dependencies in your `manifest.json`.
+Add `forder-FusionFix-1.0.1` to the dependencies in your `manifest.json`.
 
 ## Text files
 

@@ -1,0 +1,3 @@
+Hides the original Fusion from UE4SS while FusionFix is installed, because both
+do the same job. No file of Fusion is changed, and Fusion is back when FusionFix
+is uninstalled or disabled.
