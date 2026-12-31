@@ -1,6 +1,6 @@
 {
   "name": "FusionFix",
-  "version_number": "1.0.1",
+  "version_number": "1.0.2",
   "website_url": "https://github.com/forderdev/FusionFix",
   "description": "0.9.x | Lets several mods add props, shop items and recipes at the same time. Works without Fusion, runs mods made for Fusion or ReFusion, and switches off old mods that would crash the game.",
   "dependencies": [

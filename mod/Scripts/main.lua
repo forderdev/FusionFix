@@ -1,9 +1,9 @@
--- FusionFix 1.0.1
+-- FusionFix 1.0.2
 --
 -- Lets several mods add props, shop entries, recipes and so on to Voices of the
 -- Void at once. Reads mods made for NynrahGhost's Fusion as they are and does
 -- not need Fusion itself. Written from scratch; contains no code from Fusion.
-local VERSION = "1.0.1"
+local VERSION = "1.0.2"
 
 local folder = debug.getinfo(1, "S").source:gsub("^@", ""):gsub("/", "\\"):match("^(.*)\\[Ss]cripts\\[^\\]+$")
 local modsFolder = folder:match("^(.*)\\[^\\]+$")
@@ -11,6 +11,8 @@ local modsFolder = folder:match("^(.*)\\[^\\]+$")
 local log = require("ff.log")
 log.open(folder)
 log.info("version %s", VERSION)
+
+local timer = require("ff.timer") -- starts its loop, which has to happen now
 
 local cleanup = require("ff.cleanup")
 local reFusionIsBack = cleanup.undoRenames(folder, modsFolder, VERSION)
@@ -108,7 +110,7 @@ local function apply()
         cooked.forget()
         local inputs = require("ff.inputs")
         inputs.apply(found.inputs)
-        if inputs.hasAxes() then require("ff.timer").every(3000, inputs.restoreAxes) end
+        if inputs.hasAxes() then timer.every(3000, inputs.restoreAxes) end
         merge.loadPacks(queuePacks)
         check.run()
         report.write(folder, report.lines(VERSION, found))

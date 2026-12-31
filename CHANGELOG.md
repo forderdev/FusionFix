@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.2
+
+- Fixed a possible crash on the main menu while the window with switched off mods is open. FusionFix started a new timer from inside another one, and the mod loader can't always handle that. It has one timer now, which starts with the game.
+
 ## 1.0.1
 
 - FusionFix doesn't switch ReFusion off anymore and leaves its files alone.

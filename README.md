@@ -34,7 +34,7 @@ You can leave the original Fusion installed. The game can't see it as long as Fu
 
 FusionFix can also run together with a version of ReFusion that doesn't hide it. ReFusion merges before the game starts, and FusionFix adds the mods that ReFusion skipped. ReFusion may still show its message about skipped mods then. FusionFix leaves ReFusion's files alone.
 
-FusionFix 1.0.0 switched ReFusion off by renaming two of its files. If that happened to you, 1.0.1 gives them their names back on the first start, and ReFusion runs again from the next start on.
+FusionFix 1.0.0 switched ReFusion off by renaming two of its files. If that happened to you, newer versions give them their names back on the first start, and ReFusion runs again from the next start on.
 
 The two mods treat old mods differently. ReFusion 1.0.1 skips the lists of mods that were made for an older version of the game, and FusionFix repairs them. In a test with nine mods, six of them outdated, ReFusion got 143 of their 353 rows into the game and FusionFix got 348. The other five rows belong to two items that would crash the game.
 
